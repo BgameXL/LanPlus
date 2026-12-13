@@ -5,13 +5,11 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Set;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class HostAccessControlTest {
 
@@ -51,6 +49,26 @@ class HostAccessControlTest {
         assertFalse(HostAccessControl.isAllowed(friend));
         HostAccessControl.invite(friend);
         assertTrue(HostAccessControl.isAllowed(friend));
+    }
+
+    @Test
+    void friendsModeAdmitsCodeRedeemer() {
+        HostAccessControl.set(HostAccessMode.FRIENDS, host, Set.of(), 8);
+
+        assertFalse(HostAccessControl.isAllowed(stranger));
+        HostAccessControl.invite(stranger);
+        assertTrue(HostAccessControl.isAllowed(stranger));
+    }
+
+    @Test
+    void inviteWithUsernameAlsoAdmitsOfflineIdentity() {
+        HostAccessControl.set(HostAccessMode.FRIENDS, host, Set.of(), 8);
+        UUID offline = UUID.nameUUIDFromBytes(("OfflinePlayer:gulp").getBytes(StandardCharsets.UTF_8));
+
+        HostAccessControl.invite(stranger, "gulp");
+
+        assertTrue(HostAccessControl.isAllowed(stranger));
+        assertTrue(HostAccessControl.isAllowed(offline));
     }
 
     @Test

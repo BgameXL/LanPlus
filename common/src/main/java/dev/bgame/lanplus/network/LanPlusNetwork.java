@@ -154,7 +154,7 @@ public interface LanPlusNetwork {
         default void onFriendRequest(UUID fromUuid, String fromUsername) {
         }
 
-        default void onInviteRedeemed(UUID guestUuid) {
+        default void onInviteRedeemed(UUID guestUuid, String guestName) {
         }
 
         default void onAnnouncement(Announcement announcement) {

@@ -1160,7 +1160,8 @@ public final class HTTPLanPlusNetwork implements LanPlusNetwork {
                     }
                     case "INVITE_REDEEMED" -> {
                         UUID guestUuid = UUID.fromString(obj.get("guestUuid").getAsString());
-                        fanout(l -> l.onInviteRedeemed(guestUuid));
+                        String guestName = optionalString(obj, "guestName");
+                        fanout(l -> l.onInviteRedeemed(guestUuid, guestName));
                     }
                     case "ANNOUNCEMENT" -> {
                         JsonObject d = obj.getAsJsonObject("data");

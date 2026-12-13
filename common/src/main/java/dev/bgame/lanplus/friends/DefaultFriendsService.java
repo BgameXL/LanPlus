@@ -298,8 +298,8 @@ public final class DefaultFriendsService implements FriendsService, LanPlusNetwo
     }
 
     @Override
-    public void onInviteRedeemed(UUID guestUuid) {
-        HostAccessControl.invite(guestUuid);
+    public void onInviteRedeemed(UUID guestUuid, String guestName) {
+        HostAccessControl.invite(guestUuid, guestName);
         LOGGER.info("LAN+ invite redeemed by {} - admitted to hosted world", guestUuid);
     }
 

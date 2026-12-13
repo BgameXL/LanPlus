@@ -2,6 +2,7 @@ package dev.bgame.lanplus.invites;
 
 import dev.bgame.lanplus.api.HostAccessMode;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Set;
 import java.util.UUID;
@@ -32,9 +33,20 @@ public final class HostAccessControl {
     }
 
     public static void invite(UUID uuid) {
-        if (uuid != null && (mode == HostAccessMode.INVITED || mode == HostAccessMode.FRIENDS_OF_FRIENDS)) {
+        if (uuid != null && active && mode != HostAccessMode.EVERYONE) {
             allowed.add(uuid);
         }
+    }
+
+    public static void invite(UUID uuid, String username) {
+        invite(uuid);
+        if (username != null && !username.isBlank()) {
+            invite(offlineUuid(username));
+        }
+    }
+
+    private static UUID offlineUuid(String username) {
+        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(StandardCharsets.UTF_8));
     }
 
     public static void clear() {
