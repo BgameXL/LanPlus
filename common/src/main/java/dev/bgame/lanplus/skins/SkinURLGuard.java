@@ -68,7 +68,10 @@ final class SkinURLGuard {
             return false;
         }
         byte[] b = a.getAddress();
-        return !(b.length == 16 && (b[0] & 0xFE) == 0xFC);
+        if (b.length == 4) {
+            return b[0] != 0 && !(b[0] == 100 && (b[1] & 0xC0) == 64);
+        }
+        return (b[0] & 0xFE) != 0xFC;
     }
 
     static byte[] fetch(HttpClient http, String url) {
