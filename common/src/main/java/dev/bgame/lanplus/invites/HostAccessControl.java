@@ -45,7 +45,7 @@ public final class HostAccessControl {
         }
     }
 
-    private static UUID offlineUuid(String username) {
+    public static UUID offlineUuid(String username) {
         return UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(StandardCharsets.UTF_8));
     }
 

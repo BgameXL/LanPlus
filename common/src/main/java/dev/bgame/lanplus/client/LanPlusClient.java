@@ -24,6 +24,7 @@ import dev.bgame.lanplus.discord.DiscordRichPresence;
 import dev.bgame.lanplus.friends.DefaultFriendsService;
 import dev.bgame.lanplus.friends.FriendsService;
 import dev.bgame.lanplus.invites.DefaultInviteService;
+import dev.bgame.lanplus.invites.HostAccessControl;
 import dev.bgame.lanplus.invites.InviteService;
 import dev.bgame.lanplus.network.HTTPLanPlusNetwork;
 import dev.bgame.lanplus.network.LanPlusNetwork;
@@ -439,7 +440,7 @@ public final class LanPlusClient {
             SkinRef ref = f.skin();
             if (ref != null && !ref.equals(resolvedSkinRefs.put(f.uuid(), ref))) {
                 skins.resolve(f.uuid(), ref);
-                skins.resolve(HostController.offlineUuid(f.username()), ref);
+                skins.resolve(HostAccessControl.offlineUuid(f.username()), ref);
             }
         }
     }

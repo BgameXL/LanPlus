@@ -4,6 +4,7 @@ import dev.bgame.lanplus.Config;
 import dev.bgame.lanplus.api.GameplayState;
 import dev.bgame.lanplus.api.SkinRef;
 import dev.bgame.lanplus.api.SkinType;
+import dev.bgame.lanplus.invites.HostAccessControl;
 import dev.bgame.lanplus.platform.PlatformHolder;
 import dev.bgame.lanplus.presence.PresenceManager;
 import dev.bgame.lanplus.skins.SkinService;
@@ -173,7 +174,7 @@ public final class ClientPresenceDetector {
                     skins.resolve(launcher, ref);
                 }
                 if (user != null && user.getName() != null) {
-                    skins.resolve(HostController.offlineUuid(user.getName()), ref);
+                    skins.resolve(HostAccessControl.offlineUuid(user.getName()), ref);
                 }
             }
         }

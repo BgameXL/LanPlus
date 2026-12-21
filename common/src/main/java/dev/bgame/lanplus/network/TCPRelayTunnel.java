@@ -24,6 +24,7 @@ public final class TCPRelayTunnel implements RelayTunnel {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Gson GSON = new Gson();
     private static final int CONNECT_TIMEOUT_MS = 5_000;
+    private static final int CONTROL_READ_TIMEOUT_MS = 45_000;
     private static final long DRAIN_MS = 5000;
     private final boolean plaintext;
     private final ExecutorService pool = Executors.newCachedThreadPool(daemon("lanplus-relay"));
@@ -97,6 +98,7 @@ public final class TCPRelayTunnel implements RelayTunnel {
             if (!installControl(session, c)) {
                 return;
             }
+            c.setSoTimeout(CONTROL_READ_TIMEOUT_MS);
             OutputStream out = c.getOutputStream();
             writeLine(out, GSON.toJson(Map.of("type", "HELLO", "ticket", nullToEmpty(ticket.ticket()))));
 

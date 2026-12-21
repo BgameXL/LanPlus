@@ -123,7 +123,7 @@ public final class HostController {
         try {
             String name = Minecraft.getInstance().getUser().getName();
             if (name != null && !name.isBlank()) {
-                ids.add(offlineUuid(name));
+                ids.add(HostAccessControl.offlineUuid(name));
             }
         } catch (RuntimeException ignored) {
         }
@@ -169,16 +169,12 @@ public final class HostController {
             Set<UUID> offline = new HashSet<>();
             for (Friend f : friends.friends()) {
                 if (set.contains(f.uuid())) {
-                    offline.add(offlineUuid(f.username()));
+                    offline.add(HostAccessControl.offlineUuid(f.username()));
                 }
             }
             set.addAll(offline);
         }
         return set;
-    }
-
-    public static UUID offlineUuid(String username) {
-        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     private static UUID localUuid() {

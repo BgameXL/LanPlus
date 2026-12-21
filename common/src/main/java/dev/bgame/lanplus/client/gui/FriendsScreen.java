@@ -1351,7 +1351,7 @@ public final class FriendsScreen extends LanPlusScreen {
         }
         HostAccessControl.invite(friend.uuid());
         if (HostController.isOfflineHosting()) {
-            HostAccessControl.invite(HostController.offlineUuid(friend.username()));
+            HostAccessControl.invite(HostAccessControl.offlineUuid(friend.username()));
         }
         invites.refreshHostAccess();
         setStatus(Component.translatable("gui.lanplus.invite.sent", friend.username()));
