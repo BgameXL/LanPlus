@@ -856,7 +856,7 @@ public final class HTTPLanPlusNetwork implements LanPlusNetwork {
     private CompletableFuture<HttpResponse<String>> authorizedSend(HttpRequest.Builder builder) {
         return ensureAuth().thenCompose(token -> dispatch(builder, token).thenCompose(resp -> {
             if (resp.statusCode() == 401) {
-                bearer.set(null);
+                bearer.compareAndSet(token, null);
                 return ensureAuth().thenCompose(t2 -> dispatch(builder, t2));
             }
             return CompletableFuture.completedFuture(resp);
