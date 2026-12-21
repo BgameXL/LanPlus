@@ -78,6 +78,7 @@ public final class HTTPLanPlusNetwork implements LanPlusNetwork {
     private volatile boolean eventsConnected = false;
     private volatile boolean bearerVerified = false;
     private volatile boolean sessionVerified = false;
+    private volatile boolean premiumConfirmed = false;
     private volatile WebSocket webSocket;
 
     private volatile UUID eventsUuid;
@@ -907,6 +908,9 @@ public final class HTTPLanPlusNetwork implements LanPlusNetwork {
                 warnSessionServerDown();
                 throw e;
             } catch (Exception e) {
+                if (premiumConfirmed) {
+                    throw e;
+                }
                 LOGGER.warn("LAN+ premium auth failed, falling back to offline: {}", e.toString());
             }
         }
@@ -940,7 +944,11 @@ public final class HTTPLanPlusNetwork implements LanPlusNetwork {
         if (c == null || c.serverId() == null || c.serverId().isBlank()) {
             throw new IllegalStateException("no serverId in challenge");
         }
-        auth.joinServer(c.serverId());
+        try {
+            auth.joinServer(c.serverId());
+        } catch (MinecraftAuth.Unavailable e) {
+            throw new SessionServerUnavailable();
+        }
         String body = postSync("/auth/verify", GSON.toJson(Map.of("username", username, "serverId", c.serverId())));
         Wire.AuthResponse r = GSON.fromJson(body, Wire.AuthResponse.class);
         if (r == null || r.token() == null) {
@@ -948,6 +956,7 @@ public final class HTTPLanPlusNetwork implements LanPlusNetwork {
         }
         adoptSessionUuid(r.uuid());
         bearerVerified = r.verified();
+        premiumConfirmed = true;
         LOGGER.info("LAN+ authenticated (premium) as {}", username);
         return r.token();
     }

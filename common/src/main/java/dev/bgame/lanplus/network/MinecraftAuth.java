@@ -7,4 +7,10 @@ public interface MinecraftAuth {
     boolean isPremium();
 
     void joinServer(String serverId) throws Exception;
+
+    final class Unavailable extends Exception {
+        public Unavailable(Throwable cause) {
+            super(cause);
+        }
+    }
 }

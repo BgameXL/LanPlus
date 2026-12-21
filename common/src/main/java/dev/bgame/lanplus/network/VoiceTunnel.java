@@ -1,8 +1,5 @@
 package dev.bgame.lanplus.network;
 
-import com.mojang.logging.LogUtils;
-import org.slf4j.Logger;
-
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -16,7 +13,6 @@ import java.util.concurrent.ExecutorService;
 
 final class VoiceTunnel {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
     private final Socket socket;
     private final DataInputStream in;
     private final DataOutputStream out;

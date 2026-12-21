@@ -11,11 +11,7 @@ import org.slf4j.Logger;
 import javax.net.ssl.SSLParameters;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
+import java.io.*;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
@@ -38,6 +34,8 @@ public final class TCPRelayTunnel implements RelayTunnel {
     private volatile VoiceTunnel voice;
     private volatile long generation;
     private long voiceGeneration = -1;
+    private volatile Runnable onUnexpectedClose = () -> {
+    };
 
     public TCPRelayTunnel(boolean plaintext) {
         this.plaintext = plaintext;
@@ -78,6 +76,12 @@ public final class TCPRelayTunnel implements RelayTunnel {
         closeQuietly(c);
         closeSessionsBefore(session);
         return session;
+    }
+
+    @Override
+    public void unexpectedClose(Runnable listener) {
+        onUnexpectedClose = listener == null ? () -> {
+        } : listener;
     }
 
     @Override
@@ -297,12 +301,14 @@ public final class TCPRelayTunnel implements RelayTunnel {
     private void finishControl(long session, Socket socket) {
         VoiceTunnel staleVoice = null;
         boolean ended = false;
+        boolean dropped = false;
         synchronized (lifecycleLock) {
             if (control == socket) {
                 control = null;
             }
             if (generation == session) {
                 generation++;
+                dropped = open;
                 open = false;
                 ended = true;
                 if (voiceGeneration == session) {
@@ -318,6 +324,10 @@ public final class TCPRelayTunnel implements RelayTunnel {
         }
         if (ended) {
             closeSessions(session);
+        }
+        if (dropped) {
+            LOGGER.warn("LAN+ relay tunnel dropped unexpectedly");
+            onUnexpectedClose.run();
         }
     }
 

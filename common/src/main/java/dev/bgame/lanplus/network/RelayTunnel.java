@@ -11,4 +11,7 @@ public interface RelayTunnel {
     void close();
 
     boolean isOpen();
+
+    default void unexpectedClose(Runnable listener) {
+    }
 }
