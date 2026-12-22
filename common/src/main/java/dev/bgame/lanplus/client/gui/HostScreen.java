@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import dev.bgame.lanplus.api.HostAccessMode;
 import dev.bgame.lanplus.client.HostController;
-import dev.bgame.lanplus.client.PauseMenuButtons;
 import dev.bgame.lanplus.invites.HostAccessControl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -662,7 +661,6 @@ public final class HostScreen extends LanPlusScreen {
                 minecraft.setScreen(new InviteOverlay(this, settings));
                 return;
             }
-            PauseMenuButtons.markHostedInWorld();
             HostController.requestHost(settings);
             onClose();
             return;

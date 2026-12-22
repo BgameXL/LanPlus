@@ -3,7 +3,6 @@ package dev.bgame.lanplus.client.gui;
 import dev.bgame.lanplus.api.Friend;
 import dev.bgame.lanplus.client.HostController;
 import dev.bgame.lanplus.client.LanPlusClient;
-import dev.bgame.lanplus.client.PauseMenuButtons;
 import dev.bgame.lanplus.friends.FriendsService;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -125,7 +124,6 @@ public final class InviteOverlay extends LanPlusScreen {
                 base.mode(), picked, base.allowNonPremium(), base.gameType(), base.difficulty(),
                 base.allowCommands(), base.maxPlayers());
         if (world == null) {
-            PauseMenuButtons.markHostedInWorld();
             HostController.requestHost(settings);
             notifyInvited();
             mc.setScreen(null);

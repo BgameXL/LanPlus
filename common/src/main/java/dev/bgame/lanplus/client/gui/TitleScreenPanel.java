@@ -2,7 +2,7 @@ package dev.bgame.lanplus.client.gui;
 
 import dev.bgame.lanplus.LanplusCommon;
 import dev.bgame.lanplus.client.LanPlusClient;
-import dev.bgame.lanplus.client.PauseMenuButtons;
+import dev.bgame.lanplus.client.HostController;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -87,7 +87,7 @@ public final class TitleScreenPanel {
         if (!pause) {
             out.add(new Btn(null, "+", true, Component.translatable("gui.lanplus.menu.hostworld"), 0,
                     () -> open(new HostScreen(parent()))));
-        } else if (mc.hasSingleplayerServer() && !PauseMenuButtons.isHostingInWorld()) {
+        } else if (mc.hasSingleplayerServer() && !HostController.isHosting()) {
             out.add(new Btn(null, "+", true, Component.translatable("gui.lanplus.menu.hostworld"), 0,
                     () -> open(new HostScreen(parent(), true))));
         }

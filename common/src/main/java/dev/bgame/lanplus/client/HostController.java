@@ -47,6 +47,10 @@ public final class HostController {
         return hostingSince;
     }
 
+    public static boolean isHosting() {
+        return hostingSince != 0L || pending != null;
+    }
+
     public static void requestHost(HostSettings settings) {
         pending = settings;
         pendingAt = System.currentTimeMillis();
@@ -61,7 +65,6 @@ public final class HostController {
             }
             offlineHosting = false;
             hostingSince = 0L;
-            PauseMenuButtons.resetHostedInWorld();
         }
 
         HostSettings settings = pending;
@@ -108,7 +111,7 @@ public final class HostController {
                 LOGGER.info("LAN+ opened world to LAN ({}), access={}, nonPremium={}, gameType={}, cheats={}, difficulty={}",
                         ok ? "ok" : "failed", s.mode(), offline, s.gameType(), s.allowCommands(), s.difficulty());
             }
-            if (identity.overridden()) {
+            if (identity.overridden() && Config.identityLockNotice) {
                 warnIdentityLocked(offline);
             }
         });

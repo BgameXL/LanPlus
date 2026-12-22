@@ -345,6 +345,8 @@
   "gui.lanplus.settings.relay_plain.desc": "Connect to the dev relay without TLS. Requires restart.",
   "gui.lanplus.settings.voice": "Voice chat",
   "gui.lanplus.settings.voice.desc": "Proximity voice for LAN+ sessions (Simple Voice Chat).",
+  "gui.lanplus.settings.identity_notice": "Identity lock notice",
+  "gui.lanplus.settings.identity_notice.desc": "Show a chat message when LAN+ keeps a world's premium or non-premium mode to protect player data.",
   "gui.lanplus.settings.voice_host": "Voice host",
   "gui.lanplus.settings.voice_host.desc": "Voice server override for testing. Requires restart.",
   "gui.lanplus.settings.voice_host.hint": "192.168.1.20:24454",

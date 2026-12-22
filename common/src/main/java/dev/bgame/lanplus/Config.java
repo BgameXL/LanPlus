@@ -44,6 +44,7 @@ public final class Config {
     public static int customMuted = 0x8B909A;
     public static int uiOpacity = 100;
     public static boolean voiceEnabled = true;
+    public static boolean identityLockNotice = true;
     public static String voiceHost = "";
     public static String seenUpdateVersion = "";
     private static final Map<String, String> LOCAL_COSMETIC_LOADOUT = new LinkedHashMap<>();
@@ -82,6 +83,7 @@ public final class Config {
             customMuted = getInt(json, "customMuted", customMuted);
             uiOpacity = Math.clamp(getInt(json, "uiOpacity", uiOpacity), 0, 100);
             voiceEnabled = getBool(json, "voiceEnabled", voiceEnabled);
+            identityLockNotice = getBool(json, "identityLockNotice", identityLockNotice);
             voiceHost = getString(json, "voiceHost", voiceHost);
             seenUpdateVersion = getString(json, "seenUpdateVersion", seenUpdateVersion);
             if (json.has("localCosmeticLoadout") && json.get("localCosmeticLoadout").isJsonObject()) {
@@ -150,6 +152,7 @@ public final class Config {
         json.addProperty("customMuted", customMuted);
         json.addProperty("uiOpacity", uiOpacity);
         json.addProperty("voiceEnabled", voiceEnabled);
+        json.addProperty("identityLockNotice", identityLockNotice);
         json.addProperty("voiceHost", voiceHost);
         json.addProperty("seenUpdateVersion", seenUpdateVersion);
         return json;

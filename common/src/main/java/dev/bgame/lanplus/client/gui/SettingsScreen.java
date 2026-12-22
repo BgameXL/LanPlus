@@ -276,7 +276,8 @@ public final class SettingsScreen extends LanPlusScreen {
         y = renderToggleRow(g, y, "enabled");
         y = renderToggleRow(g, y, "discord");
         y = renderToggleRow(g, y, "relay");
-        renderToggleRow(g, y, "voice");
+        y = renderToggleRow(g, y, "voice");
+        renderToggleRow(g, y, "identity_notice");
     }
 
     private int renderToggleRow(GuiGraphics g, int y, String key) {
@@ -312,6 +313,9 @@ public final class SettingsScreen extends LanPlusScreen {
         y += TOGGLE_ROW_STEP;
         addToggle(y, "voice", () -> Config.voiceEnabled,
                 () -> Config.voiceEnabled = !Config.voiceEnabled);
+        y += TOGGLE_ROW_STEP;
+        addToggle(y, "identity_notice", () -> Config.identityLockNotice,
+                () -> Config.identityLockNotice = !Config.identityLockNotice);
     }
 
     private void addToggle(int y, String key, BooleanSupplier enabled, Runnable change) {
