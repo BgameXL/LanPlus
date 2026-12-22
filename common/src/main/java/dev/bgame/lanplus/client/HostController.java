@@ -109,7 +109,7 @@ public final class HostController {
                         ok ? "ok" : "failed", s.mode(), offline, s.gameType(), s.allowCommands(), s.difficulty());
             }
             if (identity.overridden()) {
-                warnIdentityLocked();
+                warnIdentityLocked(offline);
             }
         });
     }
@@ -130,12 +130,14 @@ public final class HostController {
         return ids;
     }
 
-    private static void warnIdentityLocked() {
+    private static void warnIdentityLocked(boolean offline) {
         Minecraft mc = Minecraft.getInstance();
         mc.execute(() -> {
             if (mc.player != null) {
                 mc.player.displayClientMessage(
-                        Component.translatable("chat.lanplus.host.identity_locked"), false);
+                        Component.translatable(offline
+                                ? "chat.lanplus.host.identity_locked.offline"
+                                : "chat.lanplus.host.identity_locked.online"), false);
             }
         });
     }
