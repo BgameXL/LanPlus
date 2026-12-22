@@ -66,9 +66,13 @@ public final class AssetCache {
     }
 
     private static String sha256Hex(String key) {
+        return sha256Hex(key.getBytes(StandardCharsets.UTF_8));
+    }
+
+    public static String sha256Hex(byte[] data) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
-            return HexFormat.of().formatHex(md.digest(key.getBytes(StandardCharsets.UTF_8)));
+            return HexFormat.of().formatHex(md.digest(data));
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }

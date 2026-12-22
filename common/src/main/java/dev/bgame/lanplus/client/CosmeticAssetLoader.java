@@ -81,15 +81,22 @@ public final class CosmeticAssetLoader {
     private byte[] download(String key, String url) {
         if (key != null && cache != null) {
             byte[] cached = cache.get(key);
-            if (cached != null) {
-                return cached.length <= MAX_ASSET_BYTES ? cached : null;
+            if (cached != null && cached.length <= MAX_ASSET_BYTES && matches(key, cached)) {
+                return cached;
             }
         }
         byte[] bytes = httpGet(url);
-        if (bytes != null && key != null && cache != null) {
+        if (bytes == null || key != null && !matches(key, bytes)) {
+            return null;
+        }
+        if (key != null && cache != null) {
             cache.put(key, bytes);
         }
         return bytes;
+    }
+
+    private static boolean matches(String key, byte[] bytes) {
+        return AssetCache.sha256Hex(bytes).equalsIgnoreCase(key);
     }
 
     private byte[] httpGet(String url) {

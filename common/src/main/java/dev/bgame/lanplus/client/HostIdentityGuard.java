@@ -26,14 +26,18 @@ public final class HostIdentityGuard {
     public record Decision(boolean offline, boolean overridden) {
     }
 
+    private record Marker(Boolean offline, boolean locked) {
+    }
+
     public static Decision resolve(MinecraftServer server, boolean requestedOffline, Set<UUID> hostIds) {
         Path marker = server.getWorldPath(LevelResource.ROOT).resolve(FILE_NAME);
         Path playerData = server.getWorldPath(LevelResource.PLAYER_DATA_DIR);
-        Boolean committed = read(marker);
+        Marker current = read(marker);
+        Boolean committed = current.offline();
         if (committed == null) {
             committed = infer(playerData, hostIds);
         }
-        if (committed != null && committed != requestedOffline && hasGuestData(playerData, hostIds)) {
+        if (current.locked() && committed != null && committed != requestedOffline && hasGuestData(playerData, hostIds)) {
             write(marker, committed);
             return new Decision(committed, true);
         }
@@ -41,22 +45,25 @@ public final class HostIdentityGuard {
         return new Decision(requestedOffline, false);
     }
 
-    private static Boolean read(Path marker) {
+    private static Marker read(Path marker) {
         if (!Files.isRegularFile(marker)) {
-            return null;
+            return new Marker(null, true);
         }
         try (BufferedReader reader = Files.newBufferedReader(marker, StandardCharsets.UTF_8)) {
             JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
-            return json.has("offline") ? json.get("offline").getAsBoolean() : null;
+            Boolean offline = json.has("offline") ? json.get("offline").getAsBoolean() : null;
+            boolean locked = !json.has("locked") || json.get("locked").getAsBoolean();
+            return new Marker(offline, locked);
         } catch (Exception e) {
             LOGGER.warn("LAN+ host identity marker at {} is unreadable", marker, e);
-            return null;
+            return new Marker(null, true);
         }
     }
 
     private static void write(Path marker, boolean offline) {
         JsonObject json = new JsonObject();
         json.addProperty("offline", offline);
+        json.addProperty("locked", true);
         try {
             Files.createDirectories(marker.getParent());
             Path tmp = marker.resolveSibling(FILE_NAME + ".tmp");
